@@ -91,6 +91,16 @@ jobs:
           fi
           mkdir -p "$HOME/.android"
           printf '%s' "$ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
+          if ! keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey 2>/dev/null | grep -q "31:52:3E:84:F5:5F:51:71:AD:CA:9F:BF:2B:BA:95:DE:89:11:A1:E1:11:22:AB:AB:BB:1E:E7:D2:E5:EC:CF:F0"; then
+            echo "::error title=Wrong signing keystore::ANDROID_DEBUG_KEYSTORE_BASE64 does not contain the expected release certificate."
+            exit 1
+          fi
+          cat > local.properties <<EOF
+          storeFile=$HOME/.android/debug.keystore
+          keyAlias=androiddebugkey
+          storePassword=android
+          keyPassword=android
+          EOF
           echo "Signing keystore configured"
 
       - name: Resolve release tag
@@ -123,6 +133,7 @@ jobs:
       - name: Run regression tests and build APK
         env:
           WEBHTV_RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+          CI_DEBUG_SIGNING: "true"
         run: |
           set -euo pipefail
           gradle \
