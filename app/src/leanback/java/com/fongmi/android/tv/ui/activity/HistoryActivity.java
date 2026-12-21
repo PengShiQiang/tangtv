@@ -79,6 +79,7 @@ public class HistoryActivity extends BaseActivity implements HistoryAdapter.OnCl
     public void onConfigEvent(ConfigEvent event) {
         if (event.isVod() && mAdapter != null) {
             mAdapter.notifyDataSetChanged();
+            getHistory();
         }
     }
 

@@ -3,14 +3,9 @@ package com.fongmi.android.tv.ui.activity;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.RelativeSizeSpan;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,11 +16,8 @@ import androidx.viewbinding.ViewBinding;
 
 import com.fongmi.android.tv.Product;
 import com.fongmi.android.tv.R;
-import com.fongmi.android.tv.api.config.VodConfig;
 import com.fongmi.android.tv.bean.History;
 import com.fongmi.android.tv.databinding.ActivityHistoryBinding;
-import com.fongmi.android.tv.db.AppDatabase;
-import com.fongmi.android.tv.download.DownloadManager;
 import com.fongmi.android.tv.event.ConfigEvent;
 import com.fongmi.android.tv.event.RefreshEvent;
 import com.fongmi.android.tv.setting.Setting;
@@ -33,7 +25,6 @@ import com.fongmi.android.tv.ui.adapter.HistoryAdapter;
 import com.fongmi.android.tv.ui.base.BaseActivity;
 import com.fongmi.android.tv.ui.dialog.SyncDialog;
 import com.fongmi.android.tv.utils.MobileWindow;
-import com.fongmi.android.tv.utils.ResUtil;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import org.greenrobot.eventbus.Subscribe;
@@ -87,54 +78,11 @@ public class HistoryActivity extends BaseActivity implements HistoryAdapter.OnCl
 
     private void getHistory() {
         List<History> items = History.getForDisplay();
-        boolean fallback = false;
-        if (items.isEmpty()) {
-            // 当前配置下没有记录时，兜底展示全部配置里的记录，避免配置 id 变化后历史“消失”
-            items = History.getAll();
-            fallback = !items.isEmpty();
-        }
-        final boolean usedFallback = fallback;
         mAdapter.setItems(items, (hasChange) -> {
             mBinding.progressLayout.showContent(true, mAdapter.getItemCount());
-            if (mAdapter.getItemCount() == 0) showEmptyDiagnostics();
             if (hasChange) mBinding.recycler.scrollToPosition(0);
             mBinding.recycler.post(this::updateMarquee);
         });
-        logHistoryState(items.size(), usedFallback);
-    }
-
-    private void logHistoryState(int shown, boolean fallback) {
-        try {
-            int cid = VodConfig.getCid();
-            int current = AppDatabase.get().getHistoryDao().find(cid).size();
-            int total = AppDatabase.get().getHistoryDao().findAll().size();
-            DownloadManager.get().log("观看历史：展示 " + shown + " 条（当前配置 " + current + " 条 / 库内共 " + total
-                    + " 条，cid=" + cid + "，兜底=" + (fallback ? "开" : "关")
-                    + "，全局历史=" + (Setting.isGlobalHistoryEnabled() ? "开" : "关")
-                    + "，聚合=" + (Setting.isHistoryAggregationEffective() ? "开" : "关")
-                    + "，隐身=" + (Setting.isIncognito() ? "开" : "关") + "）");
-        } catch (Throwable e) {
-            android.util.Log.w("HistoryActivity", "logHistoryState failed", e);
-        }
-    }
-
-    private void showEmptyDiagnostics() {
-        try {
-            View emptyText = mBinding.progressLayout.findViewById(R.id.text);
-            if (!(emptyText instanceof TextView)) return;
-            int cid = VodConfig.getCid();
-            int total = AppDatabase.get().getHistoryDao().findAll().size();
-            int current = AppDatabase.get().getHistoryDao().find(cid).size();
-            String base = getString(R.string.error_empty);
-            String detail = "库内记录 " + total + " 条｜当前配置 #" + cid + "：" + current + " 条"
-                    + "｜全局历史：" + (Setting.isGlobalHistoryEnabled() ? "开" : "关")
-                    + "｜隐身：" + (Setting.isIncognito() ? "开" : "关");
-            SpannableStringBuilder builder = new SpannableStringBuilder(base).append("\n").append(detail);
-            builder.setSpan(new RelativeSizeSpan(0.72f), base.length(), builder.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            builder.setSpan(new ForegroundColorSpan(ResUtil.getColor(R.color.lm_text_tertiary)), base.length(), builder.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ((TextView) emptyText).setText(builder);
-        } catch (Throwable ignored) {
-        }
     }
 
     private void updateMarquee() {
@@ -181,6 +129,7 @@ public class HistoryActivity extends BaseActivity implements HistoryAdapter.OnCl
     public void onConfigEvent(ConfigEvent event) {
         if (event.isVod() && mAdapter != null) {
             mAdapter.notifyDataSetChanged();
+            getHistory();
         }
     }
 

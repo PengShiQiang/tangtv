@@ -57,6 +57,18 @@ public class GlobalHistoryResumeSourceTest {
     }
 
     @Test
+    public void mobileHistoryPageFollowsActiveVodConfig() throws Exception {
+        String activity = read("app/src/mobile/java/com/fongmi/android/tv/ui/activity/HistoryActivity.java");
+        assertTrue(activity.contains("List<History> items = History.getForDisplay();"));
+        assertFalse(activity.contains("History.getAll()"));
+        int start = activity.indexOf("public void onConfigEvent(ConfigEvent event)");
+        int end = activity.indexOf("@Subscribe", start + 1);
+        String configHandler = activity.substring(start, end);
+        assertTrue(configHandler.contains("if (event.isVod() && mAdapter != null) {"));
+        assertTrue(configHandler.contains("getHistory();"));
+    }
+
+    @Test
     public void historySourceLabelWaitsForVodConfigAndRefreshesWhenReady() throws Exception {
         String history = read("app/src/main/java/com/fongmi/android/tv/bean/History.java");
         assertTrue(history.contains("if (getCid() != VodConfig.getCid()) return ResUtil.getString(R.string.history_other_config);"));
