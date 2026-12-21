@@ -1,0 +1,40 @@
+<resources>
+<style name="Theme.App.Lab.DayNight.Dialog" parent="Theme.Material3.DayNight.Dialog.Alert">
+        <item name="android:windowNoTitle">true</item>
+        <item name="colorSurface">@color/lab_surface</item>
+        <item name="colorOnSurface">@color/lab_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/lab_text_secondary</item>
+        <item name="android:textColorPrimary">@color/lab_text_primary</item>
+        <item name="android:textColorSecondary">@color/lab_text_secondary</item>
+        <item name="android:textColorHint">@color/lab_text_tertiary</item>
+        <item name="colorPrimary">@color/lm_accent</item>
+    </style>
+<style name="Theme.App.Lab.Dialog" parent="Theme.Material3.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/shape_lab_dialog</item>
+        <item name="android:colorBackground">@color/lab_surface</item>
+        <item name="android:colorBackgroundFloating">@color/lab_surface</item>
+        <item name="android:textColorPrimary">@color/lab_text_primary</item>
+        <item name="android:textColorSecondary">@color/lab_text_secondary</item>
+        <item name="colorPrimary">@color/lm_accent</item>
+    </style>
+<style name="Theme.App.Lab" parent="Theme.App">
+        <item name="android:windowBackground">@color/lab_bg</item>
+        <item name="android:colorBackground">@color/lab_bg</item>
+        <item name="android:textColorPrimary">@color/lab_text_primary</item>
+        <item name="android:textColorSecondary">@color/lab_text_secondary</item>
+        <item name="android:textColorHint">@color/lab_text_tertiary</item>
+        <item name="android:statusBarColor">@color/lab_bg</item>
+        <item name="android:navigationBarColor">@color/lab_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="colorSurface">@color/lab_card</item>
+        <item name="colorOnSurface">@color/lab_text_primary</item>
+        <item name="colorSurfaceContainer">@color/lab_card</item>
+        <item name="colorSurfaceContainerHigh">@color/lab_card</item>
+        <item name="colorSurfaceContainerHighest">@color/lab_card_low</item>
+        <item name="colorSurfaceContainerLow">@color/lab_card_low</item>
+        <item name="colorSurfaceContainerLowest">@color/lab_bg</item>
+        <item name="colorOnSurfaceVariant">@color/lab_text_secondary</item>
+        <item name="colorPrimary">@color/lm_accent</item>
+    </style>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 橙影 TV 图标背景：橙色渐变 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <path android:pathData="M0,0h512v512h-512z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="60"
+                android:startY="60"
+                android:endX="452"
+                android:endY="452"
+                android:type="linear"
+                android:tileMode="clamp">
+                <item android:offset="0" android:color="#FF6B35" />
+                <item android:offset="1" android:color="#FF8A5B" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+</vector>

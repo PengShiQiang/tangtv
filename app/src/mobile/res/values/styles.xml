@@ -1,0 +1,254 @@
+<resources>
+
+    <style name="Theme.Base" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@color/transparent</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
+        <item name="android:windowBackground">@color/lm_bg</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">@bool/lm_light_system_bar</item>
+        <item name="android:forceDarkAllowed">false</item>
+
+        <!-- Material3 浅色色板 -->
+        <item name="colorPrimary">@color/lm_accent</item>
+        <item name="colorOnPrimary">@color/lm_on_accent</item>
+        <item name="colorPrimaryContainer">@color/lm_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/lm_accent_pressed</item>
+
+        <item name="colorSecondary">@color/lm_accent</item>
+        <item name="colorOnSecondary">@color/lm_on_accent</item>
+
+        <item name="android:colorBackground">@color/lm_bg</item>
+        <item name="colorSurface">@color/lm_bg</item>
+        <item name="colorSurfaceVariant">@color/lm_surface</item>
+        <item name="colorOnSurface">@color/lm_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/lm_text_secondary</item>
+        <item name="colorOutline">@color/lm_divider</item>
+        <item name="colorOutlineVariant">@color/lm_stroke</item>
+
+        <item name="android:textColorPrimary">@color/lm_text_primary</item>
+        <item name="android:textColorSecondary">@color/lm_text_secondary</item>
+        <item name="android:textColorHint">@color/lm_text_tertiary</item>
+    </style>
+
+    <style name="Theme.Splash" parent="Theme.Base">
+        <item name="android:windowBackground">@color/lm_bg</item>
+    </style>
+
+    <style name="Theme.App" parent="Theme.Base" />
+
+    <style name="Theme.Crash" parent="Theme.Base">
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowBackground">@color/grey_700</item>
+    </style>
+
+    <style name="Control">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:textColor">@color/selector_live_control_text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:padding">8dp</item>
+    </style>
+
+    <style name="ControlSheetTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">13dp</item>
+        <item name="android:layout_marginBottom">7dp</item>
+        <item name="android:textColor">@color/lm_text_secondary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 直播弹窗按钮：浅色卡片底 + 橙色选中，跟随昼夜主题 -->
+    <style name="LiveSheetButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">34dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginEnd">7dp</item>
+        <item name="android:background">@drawable/selector_live_sheet_button</item>
+        <item name="android:gravity">center</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textColor">@color/selector_live_sheet_text</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="ControlSheetButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">34dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginEnd">7dp</item>
+        <item name="android:background">@drawable/selector_control_sheet_button</item>
+        <item name="android:gravity">center</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textColor">@color/selector_control_sheet_text</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Video.ContextText">
+        <item name="android:shadowColor">@android:color/transparent</item>
+        <item name="android:shadowRadius">0</item>
+    </style>
+
+    <style name="DetailActionButton" parent="Video.ContextText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:drawablePadding">2dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:shadowRadius">0</item>
+        <item name="android:textColor">@color/lm_text_secondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="VideoActionButton" parent="Video.ContextText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:drawablePadding">2dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:shadowColor">@color/black_90</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">2</item>
+        <item name="android:shadowRadius">4</item>
+        <item name="android:textColor">@color/lm_player_text</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="AudioActionButton" parent="Video.ContextText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">46dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:drawablePadding">3dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textColor">@color/lm_player_text_80</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="ShapeAppearance.WebHTV.AudioCover" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="ToolbarTextAppearance" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/lm_text_primary</item>
+        <item name="titleTextColor">@color/lm_text_primary</item>
+    </style>
+
+    <style name="ToolbarPopupTheme" parent="ThemeOverlay.Material3.Light">
+        <item name="android:popupBackground">@drawable/shape_toolbar_popup</item>
+        <item name="android:textColorPrimary">@color/lm_text_primary</item>
+        <item name="android:textColorSecondary">@color/lm_text_secondary</item>
+        <item name="android:colorControlNormal">@color/lm_text_secondary</item>
+        <item name="colorControlNormal">@color/lm_text_secondary</item>
+        <item name="colorSurface">@color/lm_dialog_bg</item>
+        <item name="colorOnSurface">@color/lm_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/lm_text_secondary</item>
+        <item name="popupMenuStyle">@style/ToolbarPopupMenu</item>
+        <item name="android:popupMenuStyle">@style/ToolbarPopupMenu</item>
+        <item name="textAppearanceLargePopupMenu">@style/ToolbarPopupTextAppearance</item>
+        <item name="textAppearanceSmallPopupMenu">@style/ToolbarPopupTextAppearance</item>
+        <item name="android:textAppearanceLargePopupMenu">@style/ToolbarPopupTextAppearance</item>
+        <item name="android:textAppearanceSmallPopupMenu">@style/ToolbarPopupTextAppearance</item>
+    </style>
+
+    <style name="ToolbarPopupMenu" parent="Widget.AppCompat.PopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/shape_toolbar_popup</item>
+    </style>
+
+    <style name="ToolbarPopupTextAppearance" parent="TextAppearance.AppCompat.Widget.PopupMenu.Large">
+        <item name="android:textColor">@color/lm_text_primary</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="ToolbarWhiteText" parent="">
+        <item name="actionMenuTextColor">@android:color/white</item>
+        <item name="android:textColorPrimary">@color/white</item>
+    </style>
+
+    <!-- 底部导航：去掉 M3 默认胶囊指示器，保持简洁 -->
+    <style name="LmNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/transparent</item>
+    </style>
+
+    <style name="LmSectionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/lm_text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="LmSectionMore" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">@color/lm_text_secondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="LmChip" parent="Widget.Material3.Chip.Filter">
+        <item name="android:textColor">@color/selector_chip_text</item>
+        <item name="chipBackgroundColor">@color/selector_chip_bg</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="LmButtonPrimary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/lm_accent</item>
+        <item name="android:textColor">@color/lm_on_accent</item>
+        <item name="android:textSize">15sp</item>
+        <item name="cornerRadius">22dp</item>
+    </style>
+
+    <style name="LmButtonSecondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/lm_text_primary</item>
+        <item name="strokeColor">@color/lm_stroke</item>
+        <item name="android:textSize">15sp</item>
+        <item name="cornerRadius">22dp</item>
+    </style>
+
+    <style name="NoAnimWindow">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+        <item name="android:taskOpenEnterAnimation">@null</item>
+        <item name="android:taskOpenExitAnimation">@null</item>
+        <item name="android:taskCloseEnterAnimation">@null</item>
+        <item name="android:taskCloseExitAnimation">@null</item>
+    </style>
+
+    <!-- 三页统一切换动画：180ms 纯淡入淡出，无位移 -->
+    <style name="FadeWindow">
+        <item name="android:activityOpenEnterAnimation">@anim/lm_fade_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/lm_fade_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/lm_fade_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/lm_fade_out</item>
+        <item name="android:taskOpenEnterAnimation">@anim/lm_fade_in</item>
+        <item name="android:taskOpenExitAnimation">@anim/lm_fade_out</item>
+        <item name="android:taskCloseEnterAnimation">@anim/lm_fade_in</item>
+        <item name="android:taskCloseExitAnimation">@anim/lm_fade_out</item>
+    </style>
+
+    <style name="Theme.WebHTV.Live" parent="Theme.Base" />
+
+    <style name="LiveActionChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/shape_live_action</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textColor">@color/lm_text_secondary</item>
+        <item name="android:textSize">12sp</item>
+    </style></resources>
+

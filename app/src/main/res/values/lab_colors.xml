@@ -1,0 +1,18 @@
+<resources>
+<color name="blue_500">#2196F3</color>
+<color name="accent">@color/blue_500</color>
+
+<!-- 实验室明/暗文字与背景色（浅色为默认） -->
+<color name="lab_bg">#FFFFFF</color>
+<color name="lab_surface">#FFFFFF</color>
+<color name="lab_card">#F5F6F8</color>
+<color name="lab_card_low">#F7F8FA</color>
+<color name="lab_chip_selected">#FFE3D6</color>
+<color name="lab_stroke">#E3E6EA</color>
+<color name="lab_handle">#D0D4DA</color>
+<color name="lab_code_bg">#F5F6F8</color>
+<color name="lab_code_text">#1B5E20</color>
+<color name="lab_text_primary">#1C1B1F</color>
+<color name="lab_text_secondary">#5C5C66</color>
+<color name="lab_text_tertiary">#8A8F98</color>
+</resources>

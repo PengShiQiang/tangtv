@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="22dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="22dp"
+    android:paddingBottom="4dp">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/download_storage_title"
+        android:textColor="@color/lm_text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/storageGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/storageApp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
+            android:text="@string/download_storage_app"
+            android:textColor="@color/lm_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/storagePublic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
+            android:text="@string/download_storage_public"
+            android:textColor="@color/lm_text_primary"
+            android:textSize="14sp" />
+
+    </RadioGroup>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/download_threads_title"
+        android:textColor="@color/lm_text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/threadGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/thread2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="40dp"
+            android:text="2"
+            android:textColor="@color/lm_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/thread4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="40dp"
+            android:text="4"
+            android:textColor="@color/lm_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/thread8"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="40dp"
+            android:text="8"
+            android:textColor="@color/lm_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/thread16"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="40dp"
+            android:text="16"
+            android:textColor="@color/lm_text_primary"
+            android:textSize="14sp" />
+
+    </RadioGroup>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/path"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textColor="@color/lm_text_secondary"
+        android:textIsSelectable="true"
+        android:textSize="12sp"
+        tools:text="保存位置：/storage/emulated/0/Android/data/com.silent.android.tangtv/files/Download/ChengyingTV" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/copyPath"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingTop="6dp"
+        android:paddingBottom="2dp"
+        android:text="@string/download_copy_path"
+        android:textColor="@color/lm_accent"
+        android:textSize="13sp" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

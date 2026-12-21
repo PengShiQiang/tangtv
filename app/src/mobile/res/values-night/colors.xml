@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 深色模式语义色板 -->
+    <color name="lm_bg">#121417</color>
+    <color name="lm_bg_elevated">#1A1D21</color>
+    <color name="lm_surface">#1E2126</color>
+    <color name="lm_surface_alt">#24272D</color>
+
+    <color name="lm_text_primary">#F2F3F5</color>
+    <color name="lm_text_secondary">#A1A7B3</color>
+    <color name="lm_text_tertiary">#6B7280</color>
+
+    <color name="lm_divider">#2A2E35</color>
+    <color name="lm_stroke">#343941</color>
+
+    <color name="lm_accent">#FF7A45</color>
+    <color name="lm_accent_pressed">#E85A24</color>
+    <color name="lm_accent_soft">#33221A</color>
+    <color name="lm_on_accent">#FFFFFF</color>
+
+    <color name="lm_chip_bg">#24272D</color>
+    <color name="lm_chip_text">#C7CCD4</color>
+    <color name="lm_chip_bg_selected">#FF6B35</color>
+    <color name="lm_chip_text_selected">#FFFFFF</color>
+
+    <color name="lm_nav_bg">#16181C</color>
+    <color name="lm_nav_selected">#FF7A45</color>
+    <color name="lm_nav_unselected">#6B7280</color>
+
+    <color name="lm_placeholder">#2A2E35</color>
+    <color name="lm_scrim">#99000000</color>
+
+    <!--
+      深色模式下把 white 系列恢复成真白。
+      main 里的旧布局默认按"深底白字"书写，浅色模式下我们把 white 覆写成深色，
+      到了深色模式必须还原，否则深底深字。
+    -->
+    <color name="white">#FFFFFF</color>
+    <color name="white_05">#0DFFFFFF</color>
+    <color name="white_10">#1AFFFFFF</color>
+    <color name="white_15">#26FFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="white_30">#4DFFFFFF</color>
+    <color name="white_40">#66FFFFFF</color>
+    <color name="white_50">#80FFFFFF</color>
+    <color name="white_60">#99FFFFFF</color>
+    <color name="white_70">#B3FFFFFF</color>
+    <color name="white_80">#CCFFFFFF</color>
+    <color name="white_90">#E6FFFFFF</color>
+
+</resources>

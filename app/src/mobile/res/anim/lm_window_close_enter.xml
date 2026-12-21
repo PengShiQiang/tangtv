@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 与首页 Fragment TRANSIT_FRAGMENT_CLOSE 进场一致：1.1 回落到 1.0；保持不透明，避免退出页淡出时露出黑底 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shareInterpolator="false">
+    <scale
+        android:duration="300"
+        android:fromXScale="1.1"
+        android:fromYScale="1.1"
+        android:interpolator="@anim/lm_window_interpolator"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:toXScale="1.0"
+        android:toYScale="1.0" />
+</set>

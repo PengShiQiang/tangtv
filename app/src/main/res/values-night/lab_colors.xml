@@ -1,0 +1,15 @@
+<resources>
+<!-- 暗色模式 -->
+<color name="lab_bg">#111318</color>
+<color name="lab_surface">#1B1B1F</color>
+<color name="lab_card">#1B1B1F</color>
+<color name="lab_card_low">#232327</color>
+<color name="lab_chip_selected">#2E3138</color>
+<color name="lab_stroke">#3A3E46</color>
+<color name="lab_handle">#44FFFFFF</color>
+<color name="lab_code_bg">#0A0A0A</color>
+<color name="lab_code_text">#AAFFAA</color>
+<color name="lab_text_primary">#FFFFFF</color>
+<color name="lab_text_secondary">#C4C4CC</color>
+<color name="lab_text_tertiary">#9E9EA8</color>
+</resources>

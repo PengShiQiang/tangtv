@@ -1,0 +1,230 @@
+name: Android Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      release_notes:
+        description: "Release notes, use \\n for Markdown newlines"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release-update-channel
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+  UPDATE_CHANNEL_TAG: update-channel
+
+jobs:
+  release:
+    name: Build and publish APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.7.1"
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android packages
+        run: |
+          # API 37 is not published in sdkmanager's stable channel; install the platform archive directly.
+          sdkmanager "platform-tools" "platforms;android-28" "build-tools;36.0.0"
+          curl -fsSL -o /tmp/platform-37.zip https://dl.google.com/android/repository/platform-37.0_r01.zip
+          rm -rf /tmp/platform-37 "$ANDROID_HOME/platforms/android-37"
+          mkdir -p /tmp/platform-37 "$ANDROID_HOME/platforms"
+          unzip -q /tmp/platform-37.zip -d /tmp/platform-37
+          platform_jar="$(find /tmp/platform-37 -name android.jar -print -quit)"
+          test -n "$platform_jar"
+          mv "$(dirname "$platform_jar")" "$ANDROID_HOME/platforms/android-37"
+
+      - name: Configure signing keystore
+        env:
+          ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ANDROID_DEBUG_KEYSTORE_BASE64" ]; then
+            echo "::error title=Signing keystore missing::Configure ANDROID_DEBUG_KEYSTORE_BASE64 in repository secrets."
+            exit 1
+          fi
+          mkdir -p "$HOME/.android"
+          printf '%s' "$ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
+          echo "Signing keystore configured"
+
+      - name: Resolve release tag
+        id: meta
+        run: |
+          set -euo pipefail
+          VERSION_NAME="$(sed -n 's/^[[:space:]]*versionName[[:space:]]*"\([^"]*\)".*/\1/p' app/build.gradle | head -1)"
+          VERSION_CODE="$(sed -n 's/^[[:space:]]*versionCode[[:space:]]*\([0-9][0-9]*\).*/\1/p' app/build.gradle | head -1)"
+          COMMIT_EPOCH="$(git show -s --format=%ct "$GITHUB_SHA")"
+          TAG_TIME="$(TZ=Asia/Shanghai date -d "@$COMMIT_EPOCH" +%Y%m%d%H%M)"
+          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
+          TAG="v${VERSION_NAME}-${TAG_TIME}"
+          if EXISTING_TAG_SHA="$(git rev-parse "$TAG^{commit}" 2>/dev/null)"; then
+            if [ "$EXISTING_TAG_SHA" != "$GITHUB_SHA" ]; then
+              TAG="v${VERSION_NAME}-${TAG_TIME}-${SHORT_SHA}"
+            fi
+          fi
+          APK_NAME="ChengyingTV-${TAG#v}-arm64-v8a.apk"
+          {
+            echo "tag=$TAG"
+            echo "title=橙影TV ${VERSION_NAME} · ${TAG#v}"
+            echo "version_name=$VERSION_NAME"
+            echo "version_code=$VERSION_CODE"
+            echo "apk_name=$APK_NAME"
+            echo "short_sha=$SHORT_SHA"
+          } >> "$GITHUB_OUTPUT"
+          echo "Release tag: $TAG"
+          echo "APK name: $APK_NAME"
+
+      - name: Run regression tests and build APK
+        env:
+          WEBHTV_RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gradle \
+            :app:testMobileArm64_v8aDebugUnitTest \
+            --tests '*UpdateChannelTest' \
+            --tests '*GithubTest' \
+            --tests '*GithubProxyTest' \
+            --tests '*BackupPermissionRegressionTest' \
+            --tests '*AudioPlaybackStyleRoutingTest' \
+            --tests '*VideoActivityLayoutTest' \
+            --tests '*LiveActivityLayoutTest' \
+            :app:assembleMobileArm64_v8aDebug \
+            --no-daemon
+
+      - name: Collect APK and generate update manifest
+        env:
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+          SHORT_SHA: ${{ steps.meta.outputs.short_sha }}
+          RELEASE_NOTES_RAW: ${{ inputs.release_notes }}
+        run: |
+          set -euo pipefail
+          SRC_APK="$(find app/build/outputs/apk/mobileArm64_v8a/debug -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$SRC_APK"
+          rm -rf dist
+          mkdir -p dist
+          cp "$SRC_APK" "dist/$APK_NAME"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+
+          tag = os.environ["RELEASE_TAG"]
+          version_name = os.environ["VERSION_NAME"]
+          version_code = os.environ["VERSION_CODE"]
+          apk_name = os.environ["APK_NAME"]
+          short_sha = os.environ["SHORT_SHA"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+
+          raw_notes = os.environ.get("RELEASE_NOTES_RAW", "").strip()
+          if raw_notes:
+              notes = (
+                  raw_notes
+                  .replace("\\r\\n", "\n")
+                  .replace("\\n", "\n")
+                  .replace("\\t", "\t")
+                  .replace('\\"', '"')
+                  .replace("\\'", "'")
+              )
+          else:
+              notes = subprocess.check_output(
+                  ["git", "log", "-1", "--pretty=%s%n%n%b"], text=True
+              ).strip()
+          notes = notes or f"橙影TV {version_name} 自动构建，提交 {short_sha}。"
+
+          apk_path = os.path.join("dist", apk_name)
+          with open(apk_path, "rb") as fh:
+              content = fh.read()
+
+          manifest = {
+              "name": tag,
+              "desc": f"橙影TV {version_name} 自动构建 ({short_sha})",
+              "channel": "stable",
+              "code": int(version_code),
+              "apk": f"https://github.com/{repo}/releases/download/{tag}/{apk_name}",
+              "size": len(content),
+              "sha256": hashlib.sha256(content).hexdigest(),
+              "notes": notes,
+          }
+          with open(os.path.join("dist", "mobile-arm64_v8a.json"), "w", encoding="utf-8") as fh:
+              json.dump(manifest, fh, ensure_ascii=False, indent=2)
+              fh.write("\n")
+          with open("release-notes.md", "w", encoding="utf-8") as fh:
+              fh.write(notes)
+              fh.write("\n")
+          print(json.dumps(manifest, ensure_ascii=False, indent=2))
+          PY
+          ls -lh dist/
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.meta.outputs.tag }}"
+          TITLE="${{ steps.meta.outputs.title }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.apk dist/*.json --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes-file release-notes.md
+          else
+            gh release create "$TAG" \
+              --target "$GITHUB_SHA" \
+              --title "$TITLE" \
+              --notes-file release-notes.md \
+              dist/*.apk dist/*.json
+          fi
+
+      - name: Publish update channel manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$UPDATE_CHANNEL_TAG" >/dev/null 2>&1; then
+            gh release create "$UPDATE_CHANNEL_TAG" \
+              --target "$GITHUB_SHA" \
+              --title "更新通道清单" \
+              --notes "自动维护的橙影TV更新通道清单。" \
+              --prerelease
+          fi
+          gh release upload "$UPDATE_CHANNEL_TAG" dist/mobile-arm64_v8a.json --clobber
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: chengying-tv-${{ steps.meta.outputs.tag }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30

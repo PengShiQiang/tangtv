@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 浅色主题语义色板 -->
+    <color name="lm_bg">#FFFFFF</color>
+    <color name="lm_bg_elevated">#FFFFFF</color>
+    <color name="lm_surface">#F5F6F8</color>
+    <color name="lm_surface_alt">#EFF1F4</color>
+
+    <color name="lm_text_primary">#1A1D21</color>
+    <color name="lm_text_secondary">#6B7280</color>
+    <color name="lm_text_tertiary">#9CA3AF</color>
+
+    <color name="lm_divider">#E8EAED</color>
+    <color name="lm_stroke">#DDE1E6</color>
+
+    <color name="lm_accent">#FF6B35</color>
+    <color name="lm_accent_pressed">#E85A24</color>
+    <color name="lm_accent_soft">#FFF1EB</color>
+    <color name="lm_on_accent">#FFFFFF</color>
+
+    <color name="lm_chip_bg">#F2F3F5</color>
+    <color name="lm_chip_text">#4B5563</color>
+    <color name="lm_chip_bg_selected">#FF6B35</color>
+    <color name="lm_chip_text_selected">#FFFFFF</color>
+
+    <color name="lm_nav_bg">#FFFFFF</color>
+    <color name="lm_nav_selected">#FF6B35</color>
+    <color name="lm_nav_unselected">#9CA3AF</color>
+    <color name="live_nav_selected">#7FF0D4</color>
+
+    <color name="lm_placeholder">#E8EAED</color>
+    <color name="lm_scrim">#66000000</color>
+
+    <!-- 播放器区域专用：覆盖在视频画面上的控件必须保持亮色 -->
+    <color name="lm_player_bg">#000000</color>
+    <color name="lm_player_text">#FFFFFF</color>
+    <color name="lm_player_text_90">#E6FFFFFF</color>
+    <color name="lm_player_text_80">#CCFFFFFF</color>
+    <color name="lm_player_text_70">#B3FFFFFF</color>
+    <color name="live_control_text">#FFEB3B</color>
+    <color name="lm_player_text_60">#99FFFFFF</color>
+    <color name="lm_player_text_50">#80FFFFFF</color>
+    <color name="lm_player_text_30">#4DFFFFFF</color>
+    <color name="lm_player_text_20">#33FFFFFF</color>
+    <color name="lm_player_text_15">#26FFFFFF</color>
+
+    <!--
+      覆盖 main 里的深色主题遗留色。
+      mobile 布局原本在深色底上大量使用 white 系列作为文字/图标色，
+      改为浅色底后这些"白字"必须映射为深色文字，否则白底白字不可见。
+      播放器覆盖层已单独改用 lm_player_text*。
+    -->
+    <color name="white">#1A1D21</color>
+    <color name="white_05">#0D1A1D21</color>
+    <color name="white_10">#1A1A1D21</color>
+    <color name="white_15">#261A1D21</color>
+    <color name="white_20">#331A1D21</color>
+    <color name="white_30">#4D1A1D21</color>
+    <color name="white_40">#661A1D21</color>
+    <color name="white_50">#801A1D21</color>
+    <color name="white_60">#991A1D21</color>
+    <color name="white_70">#B31A1D21</color>
+    <color name="white_80">#CC1A1D21</color>
+    <color name="white_90">#E61A1D21</color>
+
+</resources>

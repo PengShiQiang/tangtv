@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      主题令牌默认值（浅色）。
+      values-night 下有同名覆盖，供深色模式使用。
+      放在 main 是为了 leanback / mobile 两个 flavor 都能解析到这些名字。
+    -->
+    <color name="lm_dialog_bg">#FFFFFF</color>
+    <bool name="lm_is_light_theme">true</bool>
+    <bool name="lm_light_system_bar">true</bool>
+
+    <color name="lm_bg">#FFFFFF</color>
+    <color name="lm_bg_elevated">#FFFFFF</color>
+    <color name="lm_surface">#F5F6F8</color>
+    <color name="lm_surface_alt">#EFF1F4</color>
+
+    <color name="lm_text_primary">#1A1D21</color>
+    <color name="lm_text_secondary">#6B7280</color>
+    <color name="lm_text_tertiary">#9CA3AF</color>
+
+    <color name="lm_divider">#E8EAED</color>
+    <color name="lm_stroke">#DDE1E6</color>
+
+    <color name="lm_accent">#FF6B35</color>
+    <color name="lm_accent_pressed">#E85A24</color>
+    <color name="lm_accent_soft">#FFF1EB</color>
+    <color name="lm_on_accent">#FFFFFF</color>
+    <color name="lm_error">#B3261E</color>
+
+</resources>

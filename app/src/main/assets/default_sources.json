@@ -1,0 +1,10 @@
+{
+  "vod": {
+    "name": "默认点播",
+    "url": "https://peng.mom"
+  },
+  "live": {
+    "name": "默认直播",
+    "url": "https://peng.mom/lives.json"
+  }
+}
