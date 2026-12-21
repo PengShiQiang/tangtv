@@ -41,4 +41,7 @@ plans/
 .tokensave
 .codebase-memory
 graphify-out/
-.codex/task-state/
+.codex/
+.kotlin/
+*.patch
+*.hprof
