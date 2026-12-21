@@ -50,12 +50,28 @@ jobs:
           python-version: "3.10"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          set -euo pipefail
+          if [ -z "${ANDROID_HOME:-}" ]; then
+            ANDROID_HOME=/usr/local/lib/android/sdk
+          fi
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -maxdepth 3 -type f -name sdkmanager -print -quit)"
+          fi
+          test -n "$SDKMANAGER"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
+          echo "Android SDK: $ANDROID_HOME"
+          "$SDKMANAGER" --version | head -3
 
       - name: Install Android packages
         run: |
+          set -euo pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
           # API 37 is not published in sdkmanager's stable channel; install the platform archive directly.
-          sdkmanager "platform-tools" "platforms;android-28" "build-tools;36.0.0"
+          "$SDKMANAGER" "platform-tools" "platforms;android-28" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
           curl -fsSL -o /tmp/platform-37.zip https://dl.google.com/android/repository/platform-37.0_r01.zip
           rm -rf /tmp/platform-37 "$ANDROID_HOME/platforms/android-37"
           mkdir -p /tmp/platform-37 "$ANDROID_HOME/platforms"
