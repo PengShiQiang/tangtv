@@ -1386,10 +1386,10 @@ private final Task.Scope mPersonalRecommendationTasks = new Task.Scope(Task.reco
         mBinding.more.setOnClickListener(view -> onMore());
         mBinding.shortDisplay.setOnClickListener(view -> onShortDisplay());
         mBinding.search.setOnClickListener(view -> onSearch());
-        mBinding.historyResume.setOnClickListener(view -> onHistoryResume());
+        if (mBinding.historyResume != null) mBinding.historyResume.setOnClickListener(view -> onHistoryResume());
         mBinding.castAction.setOnClickListener(guarded(this::onCast));
         mBinding.settingAction.setOnClickListener(view -> onSetting());
-        mBinding.downloadAction.setOnClickListener(view -> onDownload());
+        if (mBinding.downloadAction != null) mBinding.downloadAction.setOnClickListener(view -> onDownload());
         mBinding.actor.setOnClickListener(view -> onActor());
         mBinding.content.setOnClickListener(view -> onContent());
         mBinding.episodeTitle.setOnClickListener(view -> showManualTmdbSeasonDialog());

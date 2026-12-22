@@ -389,6 +389,14 @@
                                 android:orientation="horizontal">
 
                                 <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/audioListenAction"
+                                    style="@style/AudioActionButton"
+                                    android:layout_marginEnd="4dp"
+                                    android:text="@string/player_listen"
+                                    android:textSize="12sp"
+                                    app:drawableTopCompat="@drawable/ic_audio_listen" />
+
+                                <com.google.android.material.textview.MaterialTextView
                                     android:id="@+id/audioLyricsAction"
                                     style="@style/AudioActionButton"
                                     android:layout_marginEnd="4dp"
@@ -714,8 +722,15 @@
                         <com.google.android.material.textview.MaterialTextView
                             android:id="@+id/settingAction"
                             style="@style/VideoActionButton"
+                            android:layout_marginEnd="8dp"
                             android:text="@string/nav_setting"
                             app:drawableTopCompat="@drawable/ic_control_setting_shadow" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/downloadAction"
+                            style="@style/VideoActionButton"
+                            android:text="@string/detail_download"
+                            app:drawableTopCompat="@drawable/ic_detail_download" />
 
                     </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -741,6 +756,23 @@
                             android:layout_width="0dp"
                             android:layout_height="0dp"
                             android:layout_weight="1" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/historyResume"
+                            style="@style/Video.ContextText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="true"
+                            android:maxLines="1"
+                            android:padding="4dp"
+                            android:textColor="@color/white"
+                            android:textSize="13sp"
+                            android:visibility="gone"
+                            tools:text="上次看到 第81集 · 12:34"
+                            tools:visibility="visible" />
 
                     </androidx.appcompat.widget.LinearLayoutCompat>
 
