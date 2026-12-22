@@ -27,6 +27,14 @@ public class VideoLayoutBindingParityTest {
         }
     }
 
+    @Test
+    public void landscapeLiveLayoutWithoutInfoPanelIsGuarded() throws Exception {
+        String live = read("app/src/mobile/java/com/fongmi/android/tv/ui/activity/LiveActivity.java");
+        assertTrue(live.contains("if (mBinding.liveLogoFallback != null)"));
+        assertTrue(live.contains("if (mBinding.liveLogo != null) mChannel.loadLogo(mBinding.liveLogo);"));
+        assertTrue(live.contains("if (mBinding.liveProgram == null || mBinding.liveProgramNext == null) return;"));
+    }
+
     private static String read(String relative) throws Exception {
         Path path = Path.of(relative);
         if (!Files.exists(path) && relative.startsWith("app/")) path = Path.of(relative.substring(4));

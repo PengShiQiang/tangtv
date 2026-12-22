@@ -1155,13 +1155,15 @@ public class LiveActivity extends PlaybackActivity implements CustomKeyDown.List
         if (mBinding.liveTitle == null || mChannel == null) return;
         mBinding.liveTitle.setText(mChannel.getShow());
         mBinding.liveTitle.setSelected(true);
-        mBinding.liveLogoFallback.setVisibility(mChannel.getLogo().isEmpty() ? View.VISIBLE : View.GONE);
-        mChannel.loadLogo(mBinding.liveLogo);
+        if (mBinding.liveLogoFallback != null) {
+            mBinding.liveLogoFallback.setVisibility(mChannel.getLogo().isEmpty() ? View.VISIBLE : View.GONE);
+        }
+        if (mBinding.liveLogo != null) mChannel.loadLogo(mBinding.liveLogo);
         setLiveProgram(null);
     }
 
     private void setLiveProgram(Epg epg) {
-        if (mBinding.liveProgram == null) return;
+        if (mBinding.liveProgram == null || mBinding.liveProgramNext == null) return;
         String empty = getString(R.string.live_no_epg);
         if (epg == null || epg.getList().isEmpty()) {
             mBinding.liveProgram.setText(empty);
