@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.KeyEvent;
-import android.view.View;
 
 import androidx.viewbinding.ViewBinding;
 
@@ -109,12 +108,11 @@ public class WebThemeDetailActivity extends BaseActivity implements HomeWebContr
 
     @Override
     public void onWebLoading() {
-        mBinding.loading.setVisibility(View.VISIBLE);
+        // The themed detail page renders its own loading state; avoid covering it with the legacy native loading page.
     }
 
     @Override
     public void onWebReady() {
-        mBinding.loading.setVisibility(View.GONE);
         if (controller != null) controller.requestFocus("detail-ready");
     }
 

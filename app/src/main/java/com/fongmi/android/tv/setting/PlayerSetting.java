@@ -262,7 +262,7 @@ public class PlayerSetting {
     }
 
     public static int getPadLiveMode() {
-        return Prefers.getInt("pad_live_mode", PAD_LIVE_FULLSCREEN) == PAD_LIVE_STANDARD ? PAD_LIVE_STANDARD : PAD_LIVE_FULLSCREEN;
+        return Prefers.getInt("pad_live_mode", PAD_LIVE_STANDARD) == PAD_LIVE_STANDARD ? PAD_LIVE_STANDARD : PAD_LIVE_FULLSCREEN;
     }
 
     public static void putPadLiveMode(int mode) {
