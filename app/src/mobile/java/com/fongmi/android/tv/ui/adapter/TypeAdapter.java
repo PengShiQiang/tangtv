@@ -14,7 +14,10 @@ import com.fongmi.android.tv.utils.ResUtil;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 public class TypeAdapter extends RecyclerView.Adapter<TypeAdapter.ViewHolder> {
 
@@ -44,10 +47,33 @@ public class TypeAdapter extends RecyclerView.Adapter<TypeAdapter.ViewHolder> {
     }
 
     public void addAll(Result result) {
-        mItems.addAll(result.getTypes());
-        if (!result.getList().isEmpty()) mItems.add(0, home());
+        mItems.clear();
+        if (result == null) {
+            notifyDataSetChanged();
+            return;
+        }
+        Set<String> ids = new HashSet<>();
+        Set<String> names = new HashSet<>();
+        if (!result.getList().isEmpty()) {
+            Class home = home();
+            mItems.add(home);
+            ids.add("home");
+            names.add(normalize(home.getTypeName()));
+        }
+        for (Class item : result.getTypes()) {
+            if (item == null) continue;
+            String id = normalize(item.getTypeId());
+            String name = normalize(item.getTypeName());
+            if (!id.isEmpty() && !ids.add(id)) continue;
+            if (!name.isEmpty() && !names.add(name)) continue;
+            mItems.add(item);
+        }
         if (!mItems.isEmpty()) mItems.get(0).setSelected(true);
         notifyDataSetChanged();
+    }
+
+    private static String normalize(String value) {
+        return value == null ? "" : value.trim().toLowerCase(Locale.ROOT);
     }
 
     public void setSelected(int position) {
